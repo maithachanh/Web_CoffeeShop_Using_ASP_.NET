@@ -1,0 +1,221 @@
+@model FinalProjectWebDeveloper.Models.OrderHeader
+@using FinalProjectWebDeveloper.Models
+@{
+    ViewData["Title"] = $"Chi tiết Đơn hàng #{Model.OrderID}";
+    var payment = Model.Payments.FirstOrDefault();
+    
+    // Xử lý logic tiến trình trạng thái
+    int currentStep = 1; // 1 = Mới nhận, 2 = Đang giao, 3 = Hoàn thành/Đã thanh toán, -1 = Đã hủy
+    if (Model.Status == OrderStatus.Shipped)
+    {
+        currentStep = 2;
+    }
+    else if (Model.Status == OrderStatus.Paid)
+    {
+        currentStep = 3;
+    }
+    else if (Model.Status == OrderStatus.Cancelled)
+    {
+        currentStep = -1;
+    }
+}
+
+<div class="container py-5" style="color: #f5efe6;">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index" class="text-decoration-none" style="color: #d4a373;">Trang chủ</a></li>
+            <li class="breadcrumb-item"><a asp-controller="Account" asp-action="Orders" class="text-decoration-none" style="color: #d4a373;">Lịch sử mua hàng</a></li>
+            <li class="breadcrumb-item active text-white" aria-current="page">Đơn hàng #@Model.OrderID</li>
+        </ol>
+    </nav>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Tiến trình trạng thái đơn hàng (Tracker) -->
+            <div class="card border-0 p-4 mb-4 shadow-lg" style="background-color: #1a1512; border-radius: 15px;">
+                <h5 class="fw-bold mb-4 text-center text-uppercase" style="color: #d4a373; letter-spacing: 1px;">Trạng Thái Đơn Hàng</h5>
+                
+                @if (currentStep == -1)
+                {
+                    <div class="alert alert-danger border-0 text-center py-3 mb-0" role="alert" style="background-color: rgba(220, 53, 69, 0.1); color: #dc3545; border-radius: 10px;">
+                        <i class="bi bi-x-circle-fill me-2" style="font-size: 1.2rem;"></i>
+                        <strong>Đơn hàng này đã bị hủy.</strong> Nếu có bất kỳ thắc mắc nào, vui lòng liên hệ Hotline: 1900 1234.
+                    </div>
+                }
+                else
+                {
+                    <div class="position-relative m-4">
+                        <div class="progress" style="height: 4px; background-color: #2b231d;">
+                            <div class="progress-bar" role="progressbar" 
+                                 style="width: @(currentStep == 1 ? "0%" : currentStep == 2 ? "50%" : "100%"); background-color: #d4a373;" 
+                                 aria-valuenow="@(currentStep == 1 ? "0" : currentStep == 2 ? "50" : "100")" 
+                                 aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        
+                        <!-- Step 1: Mới nhận -->
+                        <div class="position-absolute top-0 translate-middle text-center" style="left: 0%;">
+                            <div class="d-flex align-items-center justify-content-center rounded-circle border border-2" 
+                                 style="width: 40px; height: 40px; background-color: #1a1512; border-color: #d4a373 !important; color: #d4a373;">
+                                <i class="bi bi-receipt"></i>
+                            </div>
+                            <div class="small fw-bold mt-2 text-white">Mới Nhận</div>
+                            <div class="small text-muted" style="font-size: 0.75rem;">@Model.OrderDate?.ToString("dd/MM/yyyy")</div>
+                        </div>
+
+                        <!-- Step 2: Đang giao -->
+                        <div class="position-absolute top-0 translate-middle text-center" style="left: 50%;">
+                            <div class="d-flex align-items-center justify-content-center rounded-circle border border-2" 
+                                 style="width: 40px; height: 40px; background-color: #1a1512; 
+                                        border-color: @(currentStep >= 2 ? "#d4a373" : "#2b231d") !important; 
+                                        color: @(currentStep >= 2 ? "#d4a373" : "#c8b6a6");">
+                                <i class="bi bi-truck"></i>
+                            </div>
+                            <div class="small fw-bold mt-2" style="color: @(currentStep >= 2 ? "#fff" : "#c8b6a6");">Đang Giao</div>
+                            <div class="small text-muted" style="font-size: 0.75rem;">
+                                @(currentStep >= 2 ? "Đang vận chuyển" : "Chờ giao hàng")
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Đã thanh toán -->
+                        <div class="position-absolute top-0 translate-middle text-center" style="left: 100%;">
+                            <div class="d-flex align-items-center justify-content-center rounded-circle border border-2" 
+                                 style="width: 40px; height: 40px; background-color: #1a1512; 
+                                        border-color: @(currentStep >= 3 ? "#d4a373" : "#2b231d") !important; 
+                                        color: @(currentStep >= 3 ? "#d4a373" : "#c8b6a6");">
+                                <i class="bi bi-check-circle"></i>
+                            </div>
+                            <div class="small fw-bold mt-2" style="color: @(currentStep >= 3 ? "#fff" : "#c8b6a6");">Đã Thanh Toán</div>
+                            <div class="small text-muted" style="font-size: 0.75rem;">
+                                @(currentStep >= 3 ? "Hoàn tất" : "Chờ thanh toán")
+                            </div>
+                        </div>
+                    </div>
+                    <div style="height: 40px;"></div> <!-- Spacing for labels -->
+                }
+            </div>
+
+            <div class="row g-4">
+                <!-- Danh sách sản phẩm mua -->
+                <div class="col-md-8">
+                    <div class="card border-0 p-4 shadow-lg mb-4" style="background-color: #1a1512; border-radius: 15px;">
+                        <h5 class="fw-bold mb-4" style="color: #d4a373; border-left: 3px solid #d4a373; padding-left: 10px;">DANH SÁCH MÓN ĐÃ ĐẶT</h5>
+                        <div class="table-responsive">
+                            <table class="table align-middle" style="color: #f5efe6;">
+                                <thead class="text-uppercase small text-muted" style="border-bottom: 1px solid #3d3027;">
+                                    <tr>
+                                        <th>Món</th>
+                                        <th>Kích cỡ</th>
+                                        <th class="text-center">Số lượng</th>
+                                        <th class="text-end">Đơn giá</th>
+                                        <th class="text-end">Thành tiền</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var detail in Model.OrderDetails)
+                                    {
+                                        var product = detail.ProductSize?.Product;
+                                        <tr class="border-bottom border-secondary">
+                                            <td class="py-3">
+                                                <div class="d-flex align-items-center gap-3">
+                                                    @if (product != null && !string.IsNullOrEmpty(product.ImageURL))
+                                                    {
+                                                        <img src="~/images/@product.ImageURL" alt="@product.ProductName" style="width: 50px; height: 50px; object-fit: cover; border-radius: 6px;">
+                                                    }
+                                                    else
+                                                    {
+                                                        <div class="d-flex align-items-center justify-content-center bg-dark text-muted rounded" style="width: 50px; height: 50px;">
+                                                            <i class="bi bi-cup-hot"></i>
+                                                        </div>
+                                                    }
+                                                    <span class="fw-bold text-white">@product?.ProductName</span>
+                                                </div>
+                                            </td>
+                                            <td>@detail.ProductSize?.SizeName</td>
+                                            <td class="text-center">@detail.Quantity</td>
+                                            <td class="text-end">@detail.UnitPrice.ToString("N0")đ</td>
+                                            <td class="text-end fw-bold" style="color: #d4a373;">@((detail.UnitPrice * detail.Quantity).ToString("N0"))đ</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Tổng cộng -->
+                        <div class="border-top border-secondary pt-3 mt-3 text-end">
+                            @if (Model.Voucher != null)
+                            {
+                                <p class="mb-1 text-muted">Voucher đã sử dụng: <span class="badge bg-dark border border-secondary" style="color: #d4a373;">@Model.Voucher.VoucherCode (-@Model.Voucher.DiscountPercent%)</span></p>
+                            }
+                            <h4 class="fw-bold">TỔNG TIỀN THANH TOÁN: <span style="color: #d4a373;">@Model.TotalAmount.ToString("N0")đ</span></h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thông tin giao hàng & thanh toán -->
+                <div class="col-md-4">
+                    <!-- Thông tin giao hàng -->
+                    <div class="card border-0 p-4 shadow-lg mb-4" style="background-color: #1a1512; border-radius: 15px;">
+                        <h5 class="fw-bold mb-4" style="color: #d4a373; border-left: 3px solid #d4a373; padding-left: 10px;">THÔNG TIN NHẬN HÀNG</h5>
+                        
+                        <div class="mb-3">
+                            <label class="small text-muted d-block text-uppercase">Người nhận</label>
+                            <span class="fw-bold text-white">@Model.Customer?.FullName</span>
+                        </div>
+                        <div class="mb-3">
+                            <label class="small text-muted d-block text-uppercase">Số điện thoại</label>
+                            <span class="fw-bold text-white">@Model.Customer?.Phone</span>
+                        </div>
+                        <div class="mb-3">
+                            <label class="small text-muted d-block text-uppercase">Email</label>
+                            <span>@Model.Customer?.Email</span>
+                        </div>
+                        <div class="mb-0">
+                            <label class="small text-muted d-block text-uppercase">Địa chỉ giao hàng</label>
+                            <span class="fw-bold text-white">@Model.Customer?.Address</span>
+                        </div>
+                    </div>
+
+                    <!-- Thông tin thanh toán -->
+                    <div class="card border-0 p-4 shadow-lg" style="background-color: #1a1512; border-radius: 15px;">
+                        <h5 class="fw-bold mb-4" style="color: #d4a373; border-left: 3px solid #d4a373; padding-left: 10px;">THANH TOÁN</h5>
+                        
+                        @if (payment != null)
+                        {
+                            <div class="mb-3">
+                                <label class="small text-muted d-block text-uppercase">Phương thức</label>
+                                <span class="fw-bold text-white">@payment.PaymentMethod</span>
+                            </div>
+                            <div class="mb-3">
+                                <label class="small text-muted d-block text-uppercase">Thời gian</label>
+                                <span>@payment.PaymentDate?.ToString("dd/MM/yyyy HH:mm")</span>
+                            </div>
+                            <div class="mb-0">
+                                <label class="small text-muted d-block text-uppercase">Trạng thái thanh toán</label>
+                                <span class="fw-bold text-success">Đã hoàn tất thanh toán</span>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="mb-3">
+                                <label class="small text-muted d-block text-uppercase">Phương thức</label>
+                                <span class="fw-bold text-white">Thanh toán khi nhận hàng (COD)</span>
+                            </div>
+                            <div class="mb-0">
+                                <label class="small text-muted d-block text-uppercase">Trạng thái thanh toán</label>
+                                <span class="fw-bold text-warning">Chờ thanh toán khi nhận hàng</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nút quay lại -->
+            <div class="text-center mt-4">
+                <a asp-action="Orders" class="btn btn-outline-primary px-4 py-2 border-secondary text-white" style="border-radius: 8px;">
+                    <i class="bi bi-arrow-left me-2"></i> Quay lại danh sách đơn hàng
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

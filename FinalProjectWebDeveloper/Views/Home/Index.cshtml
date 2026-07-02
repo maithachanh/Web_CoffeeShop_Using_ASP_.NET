@@ -1,0 +1,107 @@
+@model IEnumerable<FinalProjectWebDeveloper.Models.Product>
+@{
+    ViewData["Title"] = "Trang Chủ";
+}
+
+<!-- Hero Section -->
+<div class="position-relative py-5 overflow-hidden text-center text-white" style="background: linear-gradient(rgba(15, 12, 10, 0.85), rgba(15, 12, 10, 0.95)), url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=1600') no-repeat center center; background-size: cover; min-height: 550px; display: flex; align-items: center; justify-content: center;">
+    <div class="container py-5">
+        <h5 class="text-uppercase fw-bold text-spacing mb-3" style="color: #d4a373; letter-spacing: 3px;">Chào mừng bạn đến với CoffeeShop</h5>
+        <h1 class="display-3 fw-bold serif-font text-white mb-4">Hương Vị Đích Thực<br>Khơi Nguồn Cảm Hứng</h1>
+        <p class="lead mx-auto mb-5" style="max-width: 600px; color: #c8b6a6;">Mỗi ly cà phê tại CoffeeShop là một tác phẩm nghệ thuật, kết tinh từ những hạt cà phê Arabica và Robusta chất lượng thượng hạng nhất.</p>
+        <div class="d-flex gap-3 justify-content-center">
+            <a asp-controller="Product" asp-action="Index" class="btn btn-primary px-4 py-3 text-uppercase fw-bold border-0" style="background-color: #d4a373; color: #1a1512; border-radius: 8px;">
+                Xem Thực Đơn <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+            <a href="#about" class="btn btn-outline-secondary px-4 py-3 text-uppercase fw-bold text-white border-white" style="border-radius: 8px;">
+                Về Chúng Tôi
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Về chúng tôi (About) -->
+<div id="about" class="container py-5 mt-5" style="color: #f5efe6;">
+    <div class="row align-items-center g-5">
+        <div class="col-md-6">
+            <img src="~/images/caphekemmuoi.jpg" alt="Về chúng tôi" class="img-fluid rounded shadow-lg" style="object-fit: cover; max-height: 400px; width: 100%; border: 1px solid #3d3027;">
+        </div>
+        <div class="col-md-6">
+            <h5 class="text-uppercase fw-bold" style="color: #d4a373; letter-spacing: 2px;">CÂU CHUYỆN CỦA CHÚNG TÔI</h5>
+            <h2 class="fw-bold serif-font text-white my-3 fs-1">Nghệ Thuật Pha Chế Cà Phê Từ Tận Tâm</h2>
+            <p style="color: #c8b6a6; line-height: 1.8;">Tại CoffeeShop, chúng tôi tin rằng một ngày mới tuyệt vời luôn bắt đầu bằng một ly cà phê hoàn hảo. Quy trình rang xay khép kín từ những cao nguyên trù phú nhất tại Việt Nam đảm bảo mang lại cho bạn hương vị đậm đà, khó quên.</p>
+            <p style="color: #c8b6a6; line-height: 1.8;">Hãy ghé thăm CoffeeShop để tận hưởng không gian ấm cúng, sang trọng và nhâm nhi dòng sản phẩm phong phú từ Cà phê, Trà xanh Uji cho đến Trà sữa và Trà trái cây tươi mát giải nhiệt mùa hè.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Sản Phẩm Nổi Bật (Featured Products) -->
+<div class="container py-5 mt-5">
+    <div class="text-center mb-5">
+        <h5 class="text-uppercase fw-bold" style="color: #d4a373; letter-spacing: 2px;">SẢN PHẨM BÁN CHẠY</h5>
+        <h2 class="fw-bold serif-font text-white mt-2 fs-1">Món Ăn Nổi Bật Được Yêu Thích</h2>
+        <div style="height: 3px; width: 60px; background-color: #d4a373; margin: 15px auto 0;"></div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-4 g-4">
+        @foreach (var item in Model)
+        {
+            var minPrice = item.ProductSizes.Any() ? item.ProductSizes.Min(s => s.Price) : 0;
+            <div class="col">
+                <div class="card h-100 border-0 shadow-sm" style="background-color: #1a1512; color: #f5efe6; border-radius: 12px; transition: transform 0.3s ease; overflow: hidden;" onmouseover="this.style.transform='translateY(-5px)';" onmouseout="this.style.transform='translateY(0)';">
+                    <div style="height: 180px; overflow: hidden;">
+                        <img src="~/images/@item.ImageURL" class="card-img-top h-100 w-100" alt="@item.ProductName" style="object-fit: cover;">
+                    </div>
+                    <div class="card-body d-flex flex-column p-4">
+                        <h6 class="card-title fw-bold text-truncate mb-2 text-white">@item.ProductName</h6>
+
+                        <div class="d-flex justify-content-between align-items-center mt-auto pt-2">
+                            <div>
+                                <span class="text-muted block" style="font-size: 0.75rem;">Giá từ</span>
+                                <h6 class="fw-bold mb-0 text-white">@minPrice.ToString("N0")đ</h6>
+                            </div>
+                            <a asp-controller="Product" asp-action="Detail" asp-route-id="@item.ProductID" class="btn btn-outline-primary border-1 px-3 py-1 text-uppercase fw-bold" style="border-color: #d4a373; color: #d4a373; border-radius: 6px; font-size: 0.75rem; transition: all 0.3s;">
+                                Chi tiết
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="text-center mt-5">
+        <a asp-controller="Product" asp-action="Index" class="btn btn-outline-primary border-secondary text-white px-5 py-3 text-uppercase fw-bold" style="border-radius: 8px;">
+            Khám phá toàn bộ menu
+        </a>
+    </div>
+</div>
+
+<!-- Lợi ích / Điểm cộng -->
+<div class="container-fluid py-5 mt-5" style="background-color: #120f0d; border-top: 1px solid #2b231d;">
+    <div class="container">
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="p-4">
+                    <i class="bi bi-award-fill" style="font-size: 3rem; color: #d4a373;"></i>
+                    <h5 class="fw-bold text-white mt-3 mb-2">Hạt Cà Phê Thượng Hạng</h5>
+                    <p class="small text-muted" style="color: #c8b6a6 !important;">Hạt cà phê được thu hoạch và phân loại thủ công, giữ đúng vị nguyên bản.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4">
+                    <i class="bi bi-cup-hot" style="font-size: 3rem; color: #d4a373;"></i>
+                    <h5 class="fw-bold text-white mt-3 mb-2">Công Thức Độc Đáo</h5>
+                    <p class="small text-muted" style="color: #c8b6a6 !important;">Công thức pha chế kết hợp hài hòa nét truyền thống và hơi thở hiện đại.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4">
+                    <i class="bi bi-clock-history" style="font-size: 3rem; color: #d4a373;"></i>
+                    <h5 class="fw-bold text-white mt-3 mb-2">Không Gian Ấm Áp</h5>
+                    <p class="small text-muted" style="color: #c8b6a6 !important;">Thiết kế nhẹ nhàng, thư giãn, là nơi lý tưởng để làm việc và gặp gỡ.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

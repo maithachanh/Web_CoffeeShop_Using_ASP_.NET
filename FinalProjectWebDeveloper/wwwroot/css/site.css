@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+:root {
+  --color-dark-bg: #0f0c0a;
+  --color-card-bg: #1a1512;
+  --color-card-hover: #231c17;
+  --color-gold: #d4a373;
+  --color-gold-hover: #e6ccb2;
+  --color-cream: #f5efe6;
+  --color-muted: #c8b6a6;
+  --font-primary: 'Outfit', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+}
+
+body {
+  background-color: var(--color-dark-bg);
+  color: var(--color-cream);
+  font-family: var(--font-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0 !important; /* Override footer margin */
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6, .navbar-brand {
+  font-family: var(--font-primary);
+}
+
+.serif-font {
+  font-family: var(--font-serif);
+}
+
+/* Custom Navbar */
+.navbar-custom {
+  background-color: var(--color-card-bg);
+  border-bottom: 1px solid #2b231d;
+  padding: 1rem 0;
+}
+
+.navbar-custom .navbar-brand {
+  color: var(--color-gold) !important;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  font-size: 1.45rem;
+}
+
+.navbar-custom .nav-link {
+  color: var(--color-cream) !important;
+  font-weight: 500;
+  transition: color 0.3s ease;
+  font-size: 0.95rem;
+}
+
+.navbar-custom .nav-link:hover,
+.navbar-custom .nav-link.active {
+  color: var(--color-gold) !important;
+}
+
+/* Inputs and Forms */
+.form-control:focus, .form-select:focus {
+  border-color: var(--color-gold) !important;
+  box-shadow: 0 0 0 0.25rem rgba(212, 163, 115, 0.25) !important;
+  background-color: rgba(0, 0, 0, 0.3) !important;
+  color: white !important;
+}
+
+.form-control, .form-select {
+  transition: all 0.3s ease;
+}
+
+/* Custom Buttons */
+.btn-primary {
+  background-color: var(--color-gold) !important;
+  border-color: var(--color-gold) !important;
+  color: #1a1512 !important;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-gold-hover) !important;
+  border-color: var(--color-gold-hover) !important;
+}
+
+.btn-outline-primary {
+  color: var(--color-gold) !important;
+  border-color: var(--color-gold) !important;
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--color-gold) !important;
+  color: #1a1512 !important;
+}
+
+/* Custom btn-outline-secondary */
+.btn-outline-secondary {
+  color: var(--color-cream) !important;
+  border-color: var(--color-gold) !important;
+  background-color: var(--color-card-bg) !important;
+}
+
+.btn-outline-secondary:hover {
+  background-color: var(--color-gold) !important;
+  color: #1a1512 !important;
+}
+/* Quantity input styling */
+.qty-input {
+  color: var(--color-cream) !important;
+  background-color: var(--color-card-bg) !important;
+}
+
+/* Cards */
+.card-coffee {
+  background-color: var(--color-card-bg);
+  color: var(--color-cream);
+  border: 1px solid #2b231d;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.card-coffee:hover {
+  background-color: var(--color-card-hover);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+/* Custom Badge */
+.badge-gold {
+  background-color: #2b231d;
+  color: var(--color-gold);
+  border: 1px solid var(--color-gold);
+  font-weight: 500;
+}
+
+/* Footer */
+footer {
+  background-color: #0b0908;
+  border-top: 1px solid #2b231d;
+  padding: 3rem 0;
+  color: var(--color-muted);
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-dark-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-card-bg);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}
+
+/* Custom list items active */
+.active-page {
+  background-color: var(--color-gold) !important;
+  color: #1a1512 !important;
+  font-weight: 600;
+}
